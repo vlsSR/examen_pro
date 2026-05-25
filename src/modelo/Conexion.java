@@ -3,6 +3,7 @@ package modelo;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
+import static java.lang.Class.forName;
 
 public class Conexion {
     public Connection connection;
@@ -13,10 +14,13 @@ public class Conexion {
 
     public void openConnection() {
         try {
+            forName("com.mysql.cj.jdbc.Driver");
             connection = DriverManager.getConnection(url, user, password);
             connection.createStatement().execute("USE "+base);
         } catch (SQLException ex) {
             System.err.print(ex);
+        } catch (ClassNotFoundException e) {
+            throw new RuntimeException(e);
         }
     }
 

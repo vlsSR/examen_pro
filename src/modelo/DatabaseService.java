@@ -9,6 +9,7 @@ public class DatabaseService {
         this.conexion = conexion;
     }
 
+    //Crea la tabla de aulas
     public boolean crearAulas() {
         try {
             conexion.connection.createStatement().execute(
@@ -28,6 +29,7 @@ public class DatabaseService {
         return true;
     }
 
+    //Crea la tabla de equipos
     public boolean crearEquipos() {
         try {
             conexion.connection.createStatement().execute(

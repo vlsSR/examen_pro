@@ -13,6 +13,7 @@ public class Controlador {
     private AulaService aulaService;
     private EquipoService equipoService;
 
+    //Inicio del programa
     public Controlador(DatabaseService databaseService, Conexion conexion, Ventana ventana, AulaService aulaService, EquipoService equipoService) {
         this.databaseService = databaseService;
         this.conexion = conexion;
@@ -34,6 +35,7 @@ public class Controlador {
         ventana.modificarRAM.addActionListener(e -> modificarRAM());
     }
 
+    //Añade un aula y le asigna solo el codigo
     public void addAula() {
         String nombre = JOptionPane.showInputDialog(ventana, "Nombre: ");
         String ubicacion = JOptionPane.showInputDialog(ventana, "Ubicacion");
@@ -53,6 +55,7 @@ public class Controlador {
         actualizarListaAula();
     }
 
+    //Añade un equipo comprobando los valores y si entran mas en el aula
     public void addEquipo() {
         Aula aula = ventana.listaAula.getSelectedValue();
         int cantidad = 0;
@@ -100,6 +103,7 @@ public class Controlador {
         }
     }
 
+    //Clausuar un aula si se cumplen las condiciones
     public void clausurarAula() {
         Aula aula = ventana.listaAula.getSelectedValue();
         int comprobacion = 0;
@@ -123,6 +127,7 @@ public class Controlador {
         actualizarListaEquipo();
     }
 
+    //Modifica la ram de un quipo
     public void modificarRAM() {
         Equipo equipo = ventana.listaEquipos.getSelectedValue();
         int ram = 0;
@@ -142,6 +147,7 @@ public class Controlador {
         ventana.modeloListaEquipo.addElement(new Equipo(equipo.getCod_equipo(), equipo.getMarca_Modelo(), equipo.getProcesador(), equipo.getDireccion_IP(), equipo.getSistema_Operativo(), ram, equipo.getAlmacenamiento(), equipo.getCod_aula()));
     }
 
+    //Actualiza la lista de aulas en la ventana
     public void actualizarListaAula() {
         ventana.modeloListaAula.clear();
         for (Aula aula: aulaService.getAulas()) {
@@ -149,6 +155,7 @@ public class Controlador {
         }
     }
 
+    //Actualiza la lista de equipos en la ventana
     public void actualizarListaEquipo() {
         ventana.modeloListaEquipo.clear();
         for (Equipo equipo: equipoService.getEquipos()) {
